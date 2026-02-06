@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card shadow-sm p-4">
+    <h3 class="mb-4">🔗 Blockchain Log Viewer</h3>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">🕒 Timestamp</th>
+                    <th scope="col">📦 Device Log Data</th>
+                    <th scope="col">🔐 Hash</th>
+                    <th scope="col">🔗 Previous Hash</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for block in blocks %}
+                <tr>
+                    <td>{{ block.index }}</td>
+                    <td>{{ block.timestamp }}</td>
+                    <td><pre class="mb-0">{{ block.data | tojson(indent=2) }}</pre></td>
+                    <td style="word-break: break-all;">{{ block.hash }}</td>
+                    <td style="word-break: break-all;">{{ block.previous_hash }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-4">
+        <a href="/dashboard" class="btn btn-secondary">🔙 Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <h4 class="mb-4">👤 Admin Tools – Role Assignment</h4>
+
+    {% if message %}
+        <div class="alert alert-info">{{ message }}</div>
+    {% endif %}
+
+    <form method="POST" class="row g-3 align-items-end mb-4">
+        <div class="col-md-4">
+            <label for="username" class="form-label">Select User</label>
+            <select name="username" id="username" class="form-select" required>
+                {% for user in users %}
+                <option value="{{ user.username }}">{{ user.username }} ({{ user.role }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label for="role" class="form-label">Assign Role</label>
+            <select name="role" id="role" class="form-select" required>
+                <option value="admin">Admin</option>
+                <option value="user">User</option>
+                <option value="guest">Guest</option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary w-100">🔁 Update Role</button>
+        </div>
+    </form>
+
+    <div class="d-flex justify-content-between">
+        <a href="/dashboard" class="btn btn-secondary">⬅️ Back to Dashboard</a>
+        <a href="/logout" class="btn btn-danger">🚪 Logout</a>
+    </div>
+</div>
+{% endblock %}

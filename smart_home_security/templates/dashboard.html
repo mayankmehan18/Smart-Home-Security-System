@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card shadow-sm p-4">
+    <h4 class="mb-3">📋 Smart Device Logs</h4>
+
+    <div class="mb-3">
+        <p class="mb-1">
+            <strong>Logged in as:</strong> {{ username }} ({{ role }})<br>
+            <strong>Your IP:</strong> <code>{{ client_ip }}</code>
+        </p>
+
+        <!-- Filter Dropdown -->
+        <form method="GET" class="d-flex align-items-center mb-3">
+            <label for="device" class="me-2 mb-0">Filter by device:</label>
+            <select name="device" id="device" onchange="this.form.submit()" class="form-select w-auto">
+                <option value="All" {% if selected_device == "All" %}selected{% endif %}>All</option>
+                {% for device in devices %}
+                    <option value="{{ device }}" {% if selected_device == device %}selected{% endif %}>{{ device }}</option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+
+    <!-- Log Table -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Device</th>
+                    <th>Message</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.id }}</td>
+                    <td>{{ log.device_name }}</td>
+                    <td style="word-break: break-word;">{{ log.message }}</td>
+                    <td>{{ log.timestamp }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Navigation -->
+    <div class="mt-3">
+        <a href="/dashboard" class="btn btn-secondary">🔙 Back</a>
+        <a href="/logout" class="btn btn-danger ms-2">🚪 Logout</a>
+    </div>
+</div>
+{% endblock %}

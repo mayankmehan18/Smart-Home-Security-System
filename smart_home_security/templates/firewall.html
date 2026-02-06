@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="card shadow-sm p-4">
+    <h3 class="mb-3">🧱 Firewall Management</h3>
+
+    {% if message %}
+        <div class="alert alert-info">{{ message }}</div>
+    {% endif %}
+
+    <!-- IP Rule Form -->
+    <form method="POST" class="row g-3 align-items-center mb-4">
+        <div class="col-md-5">
+            <input type="text" name="ip_address" placeholder="Enter IP address" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+            <select name="status" class="form-select" required>
+                <option value="allowed">✅ Allow</option>
+                <option value="blocked">🚫 Block</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">➕ Add Rule</button>
+        </div>
+    </form>
+
+    <!-- Firewall Rules Table -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>IP Address</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rule in rules %}
+                <tr>
+                    <td>{{ rule.id }}</td>
+                    <td>{{ rule.ip_address }}</td>
+                    <td>
+                        <span class="badge {% if rule.status == 'allowed' %}bg-success{% else %}bg-danger{% endif %}">
+                            {{ rule.status.capitalize() }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="/dashboard" class="btn btn-secondary mt-3">🔙 Back to Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+body {
+    background-color: #f0f2f5;
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+}
+
+.navbar {
+    margin-bottom: 20px;
+}
+
+.card {
+    border-radius: 12px;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+h2, h3, h4 {
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.btn {
+    min-width: 120px;
+    font-weight: 500;
+}
+
+.alert {
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.table {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table th, .table td {
+    vertical-align: middle;
+}
+
+.status-pill {
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.85em;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-pill.active {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-pill.inactive {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.role-admin {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.role-user {
+    color: #007bff;
+    font-weight: bold;
+}
+
+.role-guest {
+    color: #6c757d;
+    font-weight: bold;
+}
+
+.footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.85em;
+    color: #888;
+}

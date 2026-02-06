@@ -1,0 +1,88 @@
+[
+    {
+        "index": 0,
+        "timestamp": "2025-04-02 17:11:25.557828",
+        "data": {
+            "message": "Genesis Block"
+        },
+        "previous_hash": "0",
+        "hash": "436409744217232b106c5854727fc894c0fdc8f76e2173cfd85f74879555f27f"
+    },
+    {
+        "index": 1,
+        "timestamp": "2025-04-02 17:11:27.809168",
+        "data": {
+            "device": "Smart Lock",
+            "status": "locked",
+            "timestamp": "2025-04-02 17:11:22.702101"
+        },
+        "previous_hash": "436409744217232b106c5854727fc894c0fdc8f76e2173cfd85f74879555f27f",
+        "hash": "3818620dc40e69cd05052f36b2c1fc015fe57ba6168c46f7e227534263c924e6"
+    },
+    {
+        "index": 2,
+        "timestamp": "2025-04-02 17:12:55.365304",
+        "data": {
+            "device": "Thermostat",
+            "temperature": 20.4,
+            "timestamp": "2025-04-02 17:12:16.594849"
+        },
+        "previous_hash": "3818620dc40e69cd05052f36b2c1fc015fe57ba6168c46f7e227534263c924e6",
+        "hash": "ac67c551f3c4844cfdbcb7120b3d988fb2a66a61877eff17789196a62def0b95"
+    },
+    {
+        "index": 3,
+        "timestamp": "2025-04-02 19:37:01.279614",
+        "data": {
+            "device": "Thermostat",
+            "temperature": 29.31,
+            "timestamp": "2025-04-02 19:36:53.671858"
+        },
+        "previous_hash": "ac67c551f3c4844cfdbcb7120b3d988fb2a66a61877eff17789196a62def0b95",
+        "hash": "fd6a84961dd844db1779a988f1816ea2d2f1d5933b6f944e944ed442120c1fd6"
+    },
+    {
+        "index": 4,
+        "timestamp": "2025-04-02 23:38:35.695409",
+        "data": {
+            "device": "Smart Lock",
+            "status": "locked",
+            "timestamp": "2025-04-02 23:38:26.622893"
+        },
+        "previous_hash": "fd6a84961dd844db1779a988f1816ea2d2f1d5933b6f944e944ed442120c1fd6",
+        "hash": "d6bad84374c3f60b3dbe36046bba3cd45395589efdded309bfe1a7146cb0db90"
+    },
+    {
+        "index": 5,
+        "timestamp": "2025-04-02 23:39:11.493005",
+        "data": {
+            "device": "Thermostat",
+            "temperature": 22.26,
+            "timestamp": "2025-04-02 23:39:04.383845"
+        },
+        "previous_hash": "d6bad84374c3f60b3dbe36046bba3cd45395589efdded309bfe1a7146cb0db90",
+        "hash": "4037ea3b58a9cf6a216ac064c10322746e2da02befb414b6ca28d89811c821a4"
+    },
+    {
+        "index": 6,
+        "timestamp": "2025-04-03 15:54:04.775534",
+        "data": {
+            "device": "Smart Lock",
+            "status": "locked",
+            "timestamp": "2025-04-03 15:53:19.494972"
+        },
+        "previous_hash": "4037ea3b58a9cf6a216ac064c10322746e2da02befb414b6ca28d89811c821a4",
+        "hash": "577cdc9b3a18dab72cb2fe40e911c0f8dd931a8dd9d040556e7255afcd26ffc1"
+    },
+    {
+        "index": 7,
+        "timestamp": "2025-04-03 15:56:12.428752",
+        "data": {
+            "device": "Thermostat",
+            "temperature": 26.16,
+            "timestamp": "2025-04-03 15:55:47.651017"
+        },
+        "previous_hash": "577cdc9b3a18dab72cb2fe40e911c0f8dd931a8dd9d040556e7255afcd26ffc1",
+        "hash": "b21547961b9ad3fd8219a76afc9e35b02ed436cb37799ba582db44f87fd805e8"
+    }
+]

@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h3 class="mb-4">🔧 Manage Smart Home Devices</h3>
+
+<!-- Add Device Form -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">➕ Add New Device</h5>
+        <form method="POST">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Device Name:</label>
+                    <input type="text" name="device_name" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Status:</label>
+                    <select name="status" class="form-select">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-success w-100">Add</button>
+                </div>
+            </div>
+        </form>
+        {% if message %}
+        <div class="alert alert-info mt-2">{{ message }}</div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Device List Table -->
+<h5>📃 Existing Devices</h5>
+<table class="table table-bordered table-striped align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>ID</th>
+            <th>Device Name</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for device in devices %}
+        <tr>
+            <td>{{ device.id }}</td>
+            <td>{{ device.device_name }}</td>
+            <td>
+                <form method="POST" action="/update-device-status" class="d-flex">
+                    <input type="hidden" name="device_id" value="{{ device.id }}">
+                    <select name="new_status" class="form-select form-select-sm me-2">
+                        <option value="active" {% if device.status == 'active' %}selected{% endif %}>Active</option>
+                        <option value="inactive" {% if device.status == 'inactive' %}selected{% endif %}>Inactive</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/dashboard" class="btn btn-secondary mt-4">← Back to Dashboard</a>
+{% endblock %}
